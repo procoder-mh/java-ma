@@ -1,0 +1,115 @@
+ASS8
+
+✅ Step 1: Start MySQL
+sudo systemctl start mysql
+✅ Step 2: Open MySQL
+mysql -u root -p
+✅ Step 3: Create Database
+CREATE DATABASE testdb;
+USE testdb;
+CREATE TABLE student(
+ rollno INT,
+ name VARCHAR(30),
+ marks INT
+);
+INSERT INTO student VALUES(1,'Omkar',90);
+INSERT INTO student VALUES(2,'Rahul',85);
+✅ Step 4: Download JDBC Driver
+Download:
+mysql-connector-j.jar
+✅ Java Program
+📄 File: DBGUI.java
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.sql.*;
+public class DBGUI extends JFrame implements ActionListener {
+ JTextField t1;
+ JTextArea result;
+ JButton execute;
+ Connection con;
+ DBGUI() {
+ setTitle("Database Query Executor");
+ setSize(500, 400);
+ setLayout(new BorderLayout());
+ // Text field
+ t1 = new JTextField();
+ // Text area
+ result = new JTextArea();
+ // Button
+ execute = new JButton("Execute Query");
+ // Add components
+ add(t1, BorderLayout.NORTH);
+ add(new JScrollPane(result),
+ BorderLayout.CENTER);
+ add(execute,
+ BorderLayout.SOUTH);
+ // Button event
+ execute.addActionListener(this);
+ // Connect database
+ connectDB();
+ setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+ setVisible(true);
+ }
+ // Database connection
+ void connectDB() {
+ try {
+ Class.forName(
+ "com.mysql.cj.jdbc.Driver");
+ con = DriverManager.getConnection(
+ "jdbc:mysql://localhost:3306/testdb",
+ "root",
+ "student");
+ result.setText(
+ "Connected to Database\n");
+ }
+ catch (Exception e) {
+ result.setText(
+ "Connection Error: " + e);
+ }
+ }
+ // Button click event
+ public void actionPerformed(ActionEvent e) {
+ String query = t1.getText();
+ try {
+ Statement st =
+ con.createStatement();
+ // SELECT query
+ if (query.toLowerCase()
+ .startsWith("select")) {
+ ResultSet rs =
+ st.executeQuery(query);
+ result.setText("");
+ ResultSetMetaData md =
+ rs.getMetaData();
+ int cols =
+ md.getColumnCount();
+ while (rs.next()) {
+ for (int i = 1;
+ i <= cols;
+ i++) {
+ result.append(
+ rs.getString(i)
+ + " ");
+ }
+ result.append("\n");
+ }
+ }
+ // INSERT UPDATE DELETE
+ else {
+ int rows =
+ st.executeUpdate(query);
+ result.setText(
+ rows +
+ " record(s) affected.");
+ }
+ }
+ catch (Exception ex) {
+ result.setText(
+ "Error: " + ex);
+ }
+ }
+ public static void main(String[] args) {
+ new DBGUI();
+ }
+}

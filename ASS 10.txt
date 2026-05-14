@@ -1,0 +1,151 @@
+ASS 10
+✅ Step 1: Database Setup
+Start MySQL
+sudo systemctl start mysql
+Open MySQL
+mysql -u root -p
+Create Database
+CREATE DATABASE userdb;
+USE userdb;
+CREATE TABLE users(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(50),
+ email VARCHAR(50),
+ password VARCHAR(50)
+);
+✅ Step 2: Create JSP Page
+📄 File: index.jsp
+<html>
+<head>
+ <title>User Registration</title>
+</head>
+<body>
+<h2>User Registration Form</h2>
+<form action="register" method="post">
+ Name:
+ <input type="text" name="name">
+ <br><br>
+ Email:
+ <input type="email" name="email">
+ <br><br>
+ Password:
+ <input type="password" name="password">
+ <br><br>
+ <input type="submit" value="Register">
+</form>
+</body>
+</html>
+✅ Step 3: Database Utility Class
+📄 File: DBUtil.java
+import java.sql.*;
+public class DBUtil {
+ public static Connection getConnection() {
+ Connection con = null;
+ try {
+ Class.forName(
+ "com.mysql.cj.jdbc.Driver");
+ con = DriverManager.getConnection(
+ "jdbc:mysql://localhost:3306/userdb",
+ "root",
+ "student");
+ }
+ catch (Exception e) {
+ System.out.println(e);
+ }
+ return con;
+ }
+}
+✅ Step 4: Create Servlet
+📄 File: RegisterServlet.java
+import java.io.*;
+import java.sql.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+public class RegisterServlet extends HttpServlet {
+ protected void doPost(
+ HttpServletRequest request,
+ HttpServletResponse response)
+ throws ServletException, IOException {
+ response.setContentType("text/html");
+ PrintWriter out =
+ response.getWriter();
+ // Receive form data
+ String name =
+ request.getParameter("name");
+ String email =
+ request.getParameter("email");
+ String password =
+ request.getParameter("password");
+ try {
+ Connection con =
+ DBUtil.getConnection();
+ PreparedStatement ps =
+ con.prepareStatement(
+ "insert into users(name,email,password) values(?,?,?)");
+ ps.setString(1, name);
+ ps.setString(2, email);
+ ps.setString(3, password);
+ int i = ps.executeUpdate();
+ if (i > 0) {
+ response.sendRedirect(
+ "success.jsp");
+ }
+ else {
+ out.println(
+ "Registration Failed");
+ }
+ con.close();
+ }
+ catch (Exception e) {
+ out.println(e);
+ }
+ }
+}
+✅ Step 5: Success Page
+📄 File: success.jsp
+<html>
+<body>
+<h2>
+Registration Successful
+</h2>
+</body>
+</html>
+✅ Step 6: web.xml
+📄 File: WEB-INF/web.xml
+<web-app>
+ <servlet>
+ <servlet-name>
+ RegisterServlet
+ </servlet-name>
+ <servlet-class>
+ RegisterServlet
+ </servlet-class>
+ </servlet>
+ <servlet-mapping>
+ <servlet-name>
+ RegisterServlet
+ </servlet-name>
+ <url-pattern>
+ /register
+ </url-pattern>
+ </servlet-mapping>
+</web-app>
+✅ Step 7: Compile Java Files
+⚠️ Keep:
+mysql-connector-j.jar
+inside:
+WEB-INF/lib/
+✅ Compile Command
+javac -cp ".:/usr/share/tomcat9/lib/servlet-api.jar:mysql-connector-j-8.0.33.jar" DBUtil.java
+RegisterServlet.java
+✅ Copy Class Files
+sudo cp *.class \
+/var/lib/tomcat9/webapps/assignment10/WEB-INF/classes/
+✅ Copy JSP Files
+sudo cp *.jsp \
+/var/lib/tomcat9/webapps/assignment10/
+✅ Restart Tomcat
+sudo systemctl restart tomcat9
+✅ Run Program
+Open browser:
+http://localhost:8080/assignment10/index.jsp

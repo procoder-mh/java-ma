@@ -1,0 +1,67 @@
+Step 1: Create Package Class
+
+package employee;
+import java.util.Scanner;
+public class Emp {
+ String name;
+ int empId;
+ String category;
+ double basicPay;
+ double hra;
+ double da;
+ double allowance;
+ double providentFund;
+ double grossPay;
+ double incomeTax;
+ double netPay;
+
+ public void getData() {
+ Scanner sc = new Scanner(System.in);
+ System.out.print("Enter Employee Name: ");
+ name = sc.nextLine();
+ System.out.print("Enter Employee ID: ");
+ empId = sc.nextInt();
+ sc.nextLine();
+ System.out.print("Enter Category: ");
+ category = sc.nextLine();
+ System.out.print("Enter Basic Pay: ");
+ basicPay = sc.nextDouble();
+ }
+
+ public void calculateSalary() {
+ hra = basicPay * 0.20;
+ da = basicPay * 0.10;
+ allowance = basicPay * 0.05;
+ grossPay = basicPay + hra + da + allowance;
+ providentFund = basicPay * 0.12;
+ incomeTax = grossPay * 0.10;
+ netPay = grossPay - providentFund - incomeTax;
+ }
+
+ public void display() {
+ System.out.println("\nEmployee Salary Details");
+ System.out.println("Employee Name = " + name);
+ System.out.println("Employee ID = " + empId);
+ System.out.println("Category = " + category);
+ System.out.println("Basic Pay = " + basicPay);
+ System.out.println("HRA = " + hra);
+ System.out.println("DA = " + da);
+ System.out.println("Allowance = " + allowance);
+ System.out.println("Gross Pay = " + grossPay);
+ System.out.println("Provident Fund = " + providentFund);
+ System.out.println("Income Tax = " + incomeTax);
+ System.out.println("Net Pay = " + netPay);
+ }
+}
+
+SECOND FILE
+
+import employee.Emp;
+public class Main {
+ public static void main(String[] args) {
+ Emp e = new Emp();
+ e.getData();
+ e.calculateSalary();
+ e.display();
+ }
+}

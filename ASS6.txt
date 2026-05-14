@@ -1,0 +1,98 @@
+ASS6
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+public class AdmissionForm extends JFrame implements ActionListener {
+ JLabel l1, l2, l3, l4, l5;
+ JTextField t1, t2;
+ JTextArea ta;
+ JRadioButton r1, r2;
+ JComboBox<String> cb;
+ JButton b1;
+ AdmissionForm() {
+ setTitle("Admission Enquiry Form");
+ setSize(400, 450);
+ setLayout(null);
+ // Labels
+ l1 = new JLabel("Student Name");
+ l2 = new JLabel("Mobile Number");
+ l3 = new JLabel("Gender");
+ l4 = new JLabel("Course");
+ l5 = new JLabel("Address");
+ // Text fields
+ t1 = new JTextField();
+ t2 = new JTextField();
+ // Radio buttons
+ r1 = new JRadioButton("Male");
+ r2 = new JRadioButton("Female");
+ ButtonGroup bg = new ButtonGroup();
+ bg.add(r1);
+ bg.add(r2);
+ // ComboBox
+ String courses[] = {
+ "BCA",
+ "BBA",
+ "MCA",
+ "MBA"
+ };
+ cb = new JComboBox<>(courses);
+ // TextArea
+ ta = new JTextArea();
+ // Button
+ b1 = new JButton("Submit");
+ // Set positions
+ l1.setBounds(50, 30, 120, 30);
+ t1.setBounds(180, 30, 150, 30);
+ l2.setBounds(50, 80, 120, 30);
+ t2.setBounds(180, 80, 150, 30);
+ l3.setBounds(50, 130, 120, 30);
+ r1.setBounds(180, 130, 70, 30);
+ r2.setBounds(260, 130, 80, 30);
+ l4.setBounds(50, 180, 120, 30);
+ cb.setBounds(180, 180, 150, 30);
+ l5.setBounds(50, 230, 120, 30);
+ ta.setBounds(180, 230, 150, 70);
+ b1.setBounds(140, 330, 100, 40);
+ // Add components
+ add(l1);
+ add(t1);
+ add(l2);
+ add(t2);
+ add(l3);
+ add(r1);
+ add(r2);
+ add(l4);
+ add(cb);
+ add(l5);
+ add(ta);
+ add(b1);
+ // Event
+ b1.addActionListener(this);
+ setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+ setVisible(true);
+ }
+
+ public void actionPerformed(ActionEvent e) {
+ String name = t1.getText();
+ String mobile = t2.getText();
+ String gender = "";
+ if (r1.isSelected()) {
+ gender = "Male";
+ } else if (r2.isSelected()) {
+ gender = "Female";
+ }
+ String course = cb.getSelectedItem().toString();
+ String address = ta.getText();
+ String data =
+ "Name: " + name +
+ "\nMobile: " + mobile +
+ "\nGender: " + gender +
+ "\nCourse: " + course +
+ "\nAddress: " + address;
+ JOptionPane.showMessageDialog(this, data);
+ }
+ public static void main(String[] args) {
+ new AdmissionForm();
+ }
+}

@@ -1,0 +1,72 @@
+ASS2
+
+
+import java.util.Scanner;
+
+class Employee {
+ int empId;
+ String name;
+ String dob;
+
+ void getEmployeeData(Scanner sc) {
+ System.out.print("Enter Employee ID: ");
+ empId = sc.nextInt();
+ sc.nextLine();
+ System.out.print("Enter Employee Name: ");
+ name = sc.nextLine();
+ System.out.print("Enter Date of Birth: ");
+ dob = sc.nextLine();
+ }
+
+ void displayEmployee() {
+ System.out.println("\nEmployee Details");
+ System.out.println("Employee ID = " + empId);
+ System.out.println("Employee Name = " + name);
+ System.out.println("Date of Birth = " + dob);
+ }
+}
+
+class Manager extends Employee {
+ double salary;
+ void getManagerData(Scanner sc) {
+ super.getEmployeeData(sc);
+ System.out.print("Enter Salary: ");
+ salary = sc.nextDouble();
+ }
+
+ void displayManager() {
+
+ super.displayEmployee();
+ System.out.println("Salary = " + salary);
+ }
+}
+
+class SalesManager extends Manager {
+ double commission;
+
+ void getSalesManagerData(Scanner sc) {
+
+ super.getManagerData(sc);
+ System.out.print("Enter Commission: ");
+ commission = sc.nextDouble();
+ }
+
+ void displaySalesManager() {
+
+ super.displayManager();
+ System.out.println("Commission = " + commission);
+ }
+}
+
+public class EmployeeHierarchy {
+ public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+ 
+ SalesManager sm = new SalesManager();
+
+ sm.getSalesManagerData(sc);
+
+ sm.displaySalesManager();
+ sc.close();
+ }
+}

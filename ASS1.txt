@@ -1,0 +1,39 @@
+ASS1
+class CommandLineDemo
+ {
+ public static void main(String args[]) 
+{
+
+ if (args.length != 2) {
+ System.out.println("Please enter exactly 2 numbers");
+ return;
+ }
+ int num1 = Integer.parseInt(args[0]);
+ int num2 = Integer.parseInt(args[1]);
+
+ int sum = num1 + num2;
+
+ int largest;
+ if (num1 > num2) {
+ largest = num1;
+ } else {
+ largest = num2;
+ }
+
+ System.out.println("First Number = " + num1);
+ System.out.println("Second Number = " + num2);
+  System.out.println("Sum = " + sum);
+  System.out.println("Largest Number = " + largest);
+
+  if (num1 % 2 == 0) {
+ System.out.println(num1 + " is Even");
+ } else {
+ System.out.println(num1 + " is Odd");
+ }
+  if (num2 % 2 == 0) {
+ System.out.println(num2 + " is Even");
+ } else {
+ System.out.println(num2 + " is Odd");
+ }
+ }
+}

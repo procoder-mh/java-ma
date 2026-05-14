@@ -1,0 +1,68 @@
+ASS9
+✅ Step 1: Create Servlet Program
+📄 File: MyServlet.java
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+public class MyServlet extends HttpServlet {
+ // GET Method
+ public void doGet(HttpServletRequest request,
+ HttpServletResponse response)
+ throws ServletException, IOException {
+ response.setContentType("text/html");
+ PrintWriter out =
+ response.getWriter();
+ String name =
+ request.getParameter("name");
+ out.println("<h2>GET Method Called</h2>");
+ out.println("Hello " + name);
+ }
+ // POST Method
+ public void doPost(HttpServletRequest request,
+ HttpServletResponse response)
+ throws ServletException, IOException {
+ response.setContentType("text/html");
+ PrintWriter out =
+ response.getWriter();
+ String name =
+ request.getParameter("name");
+ out.println("<h2>POST Method Called</h2>");
+ out.println("Hello " + name);
+ }
+}
+✅ Step 2: Create HTML Form
+📄 File: index.html
+<html>
+<head>
+ <title>GET and POST Demo</title>
+</head>
+<body>
+<h2>GET Method Form</h2>
+<form action="MyServlet" method="get">
+ Enter Name:
+ <input type="text" name="name">
+ <input type="submit" value="Send GET">
+</form>
+<hr>
+<h2>POST Method Form</h2>
+<form action="MyServlet" method="post">
+ Enter Name:
+ <input type="text" name="name">
+ <input type="submit" value="Send POST">
+</form>
+</body>
+</html>
+✅ Step 3: Create web.xml
+📄 File: web.xml
+Save inside:
+WEB-INF/web.xml
+<web-app>
+ <servlet>
+ <servlet-name>MyServlet</servlet-name>
+ <servlet-class>MyServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+ <servlet-name>MyServlet</servlet-name>
+ <url-pattern>/MyServlet</url-pattern>
+ </servlet-mapping>
+</web-app>

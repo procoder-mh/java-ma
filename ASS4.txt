@@ -1,0 +1,48 @@
+ASS4
+import java.util.Scanner;
+
+class MarksOutOfBoundException extends Exception {
+
+ MarksOutOfBoundException(String message) {
+ super(message);
+ }
+}
+public class ExceptionDemo {
+ public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+ int rollNo;
+ int marks;
+ try {
+
+ System.out.print("Enter Roll Number: ");
+ rollNo = sc.nextInt();
+
+ System.out.print("Enter Marks: ");
+ marks = sc.nextInt();
+
+ if (marks > 100) {
+  throw new MarksOutOfBoundException(
+ "Marks cannot be greater than 100");
+ }
+ System.out.println("Roll Number = " + rollNo);
+ System.out.println("Marks = " + marks);
+  int result = marks / 0;
+ System.out.println("Result = " + result);
+ }
+ catch (MarksOutOfBoundException e) {
+ System.out.println("User Defined Exception: " + e.getMessage());
+ }
+ // Catch divide by zero exception
+ catch (ArithmeticException e) {
+ System.out.println("Arithmetic Exception: Divide by Zero");
+ }
+
+ catch (Exception e) {
+ System.out.println("Exception Occurred");
+ }
+ finally {
+ System.out.println("Program Ended");
+ }
+ sc.close();
+ }
+}
